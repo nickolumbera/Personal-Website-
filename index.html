@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Princess Mae Bobadilla — Modeling Portfolio</title>
+  <meta name="description" content="A softgirl futuristic modeling portfolio website." />
+
+  <style>
+    :root{
+      /* Softgirl futuristic palette */
+      --bg0:#070713;
+      --bg1:#0b0b1f;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.09);
+      --stroke: rgba(255,255,255,.14);
+      --text:#f6f3ff;
+      --muted: rgba(246,243,255,.72);
+
+      --pink:#ff7bd5;
+      --lilac:#cbb6ff;
+      --sky:#76d7ff;
+      --mint:#7dffd1;
+
+      --shadow: 0 20px 80px rgba(0,0,0,.45);
+      --radius: 22px;
+      --radius2: 28px;
+
+      --max: 1180px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1000px 700px at 12% 10%, rgba(255,123,213,.18), transparent 60%),
+        radial-gradient(900px 700px at 90% 20%, rgba(118,215,255,.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 90%, rgba(203,182,255,.16), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* Floating background blobs */
+    .orb{
+      position:fixed;
+      width:520px;
+      height:520px;
+      border-radius:999px;
+      filter: blur(55px);
+      opacity:.28;
+      z-index:-2;
+      pointer-events:none;
+      animation: float 12s ease-in-out infinite;
+    }
+    .orb.one{ left:-160px; top:80px; background: radial-gradient(circle at 30% 30%, var(--pink), transparent 55%); }
+    .orb.two{ right:-180px; top:160px; background: radial-gradient(circle at 40% 40%, var(--sky), transparent 55%); animation-delay: -4s; }
+    .orb.three{ left:20%; bottom:-240px; background: radial-gradient(circle at 40% 40%, var(--lilac), transparent 55%); animation-delay: -7s; }
+
+    @keyframes float{
+      0%,100%{ transform: translateY(0) translateX(0) scale(1); }
+      50%{ transform: translateY(-28px) translateX(18px) scale(1.03); }
+    }
+
+    /* Subtle grid */
+    .grid{
+      position:fixed;
+      inset:0;
+      z-index:-3;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(700px 420px at 50% 10%, black 40%, transparent 70%);
+      opacity:.25;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    /* Top nav */
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,7,19,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .navRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap:16px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 210px;
+    }
+
+    .logo{
+      width:38px;
+      height:38px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.9), rgba(255,255,255,.15) 25%, transparent 55%),
+        linear-gradient(135deg, rgba(255,123,213,.9), rgba(118,215,255,.85));
+      box-shadow: 0 18px 50px rgba(255,123,213,.12);
+      border:1px solid rgba(255,255,255,.18);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .logo::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: conic-gradient(from 0deg, rgba(255,255,255,.0), rgba(255,255,255,.45), rgba(255,255,255,.0));
+      animation: spin 5.2s linear infinite;
+      opacity:.35;
+    }
+
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    .brand h1{
+      font-size: 14px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin:0;
+      line-height: 1.1;
+    }
+    .brand p{
+      margin:2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    nav a{
+      font-size: 13px;
+      color: rgba(246,243,255,.78);
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid transparent;
+      transition: .18s ease;
+    }
+
+    nav a:hover{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.12);
+      color: rgba(246,243,255,1);
+    }
+
+    .cta{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+      min-width: 210px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(246,243,255,.92);
+      font-size: 13px;
+      transition: .18s ease;
+      box-shadow: 0 16px 55px rgba(0,0,0,.25);
+      cursor:pointer;
+      user-select:none;
+    }
+
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); }
+
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(255,123,213,.9), rgba(203,182,255,.85));
+      border-color: rgba(255,255,255,.18);
+      color:#12081a;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero{ padding: 54px 0 26px; }
+
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 26px;
+      align-items:stretch;
+    }
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(600px 260px at 20% 15%, rgba(255,123,213,.22), transparent 55%),
+        radial-gradient(600px 260px at 85% 30%, rgba(118,215,255,.18), transparent 55%),
+        radial-gradient(700px 260px at 50% 90%, rgba(203,182,255,.18), transparent 55%);
+      opacity:.85;
+      pointer-events:none;
+    }
+
+    .heroText{ padding: 28px 28px 24px; position:relative; z-index:2; }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(246,243,255,.82);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .dot{
+      width:8px;height:8px;border-radius:99px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(255,255,255,.0)),
+                  linear-gradient(135deg, var(--mint), var(--sky));
+      box-shadow: 0 0 0 5px rgba(118,215,255,.08);
+    }
+
+    .hero h2{
+      margin: 16px 0 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p{
+      margin:0;
+      color: rgba(246,243,255,.78);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 58ch;
+    }
+
+    .heroActions{ display:flex; flex-wrap:wrap; gap:12px; margin-top: 18px; }
+
+    .stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+
+    .stat{
+      padding: 14px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .stat::after{
+      content:"";
+      position:absolute;
+      inset:-60%;
+      background: conic-gradient(from 0deg, rgba(255,123,213,.0), rgba(255,123,213,.35), rgba(118,215,255,.0));
+      animation: spin 7s linear infinite;
+      opacity:.18;
+    }
+
+    .stat b{ display:block; font-size: 18px; letter-spacing: -0.01em; position:relative; z-index:2; }
+    .stat span{ display:block; font-size: 12px; color: rgba(246,243,255,.68); margin-top: 2px; position:relative; z-index:2; }
+
+    /* Hero image card */
+    .heroMedia{ display:flex; flex-direction:column; height:100%; position:relative; z-index:2; }
+
+    .heroImg{
+      height: 100%;
+      min-height: 380px;
+      background:
+        radial-gradient(800px 380px at 30% 10%, rgba(255,123,213,.25), transparent 55%),
+        radial-gradient(800px 380px at 80% 30%, rgba(118,215,255,.22), transparent 55%),
+        linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.4));
+      border-bottom:1px solid rgba(255,255,255,.10);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .heroImg img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+      opacity:.92;
+      filter: saturate(1.1) contrast(1.05);
+      transform: scale(1.02);
+    }
+
+    .heroBadge{
+      position:absolute;
+      left:16px;
+      bottom:16px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .heroBadge strong{ font-size: 13px; }
+    .heroBadge small{ display:block; color: rgba(246,243,255,.72); font-size: 11px; margin-top:2px; }
+
+    .chip{
+      width:34px;height:34px;border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,123,213,.9), rgba(118,215,255,.85));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 16px 55px rgba(255,123,213,.10);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .chip::after{
+      content:"";
+      position:absolute;
+      inset:-55%;
+      background: conic-gradient(from 0deg, rgba(255,255,255,.0), rgba(255,255,255,.5), rgba(255,255,255,.0));
+      animation: spin 4.5s linear infinite;
+      opacity:.35;
+    }
+
+    .heroMeta{
+      padding: 14px 16px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      background: rgba(0,0,0,.18);
+    }
+
+    .heroMeta span{ color: rgba(246,243,255,.72); font-size: 12px; }
+
+    /* Sections */
+    section{ padding: 22px 0; }
+
+    .sectionTitle{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom: 12px;
+    }
+
+    .sectionTitle h3{ margin:0; font-size: 18px; letter-spacing: .02em; }
+
+    .sectionTitle p{
+      margin:0;
+      color: rgba(246,243,255,.68);
+      font-size: 13px;
+      max-width: 55ch;
+    }
+
+    /* Gallery */
+    .gallery{ display:grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+
+    .shot{
+      grid-column: span 4;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      overflow:hidden;
+      position:relative;
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      cursor:pointer;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+
+    .shot:hover{ transform: translateY(-2px); border-color: rgba(255,255,255,.22); }
+
+    .shot img{
+      width:100%;
+      height: 320px;
+      object-fit: cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .shot .cap{
+      position:absolute;
+      inset:auto 12px 12px 12px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+
+    .cap strong{ font-size: 13px; }
+    .cap span{ font-size: 12px; color: rgba(246,243,255,.7); }
+
+    /* About + Info cards */
+    .two{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .card{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      box-shadow: 0 18px 60px rgba(0,0,0,.28);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: conic-gradient(from 0deg, rgba(255,123,213,.0), rgba(255,123,213,.22), rgba(118,215,255,.0));
+      animation: spin 9s linear infinite;
+      opacity:.16;
+    }
+
+    .card > *{ position:relative; z-index:2; }
+
+    .card h4{ margin:0 0 10px; font-size: 16px; }
+    .card p{ margin:0; color: rgba(246,243,255,.75); line-height: 1.6; font-size: 14px; }
+
+    .infoGrid{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+    .pill{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+      padding: 12px;
+    }
+
+    .pill b{ display:block; font-size: 12px; color: rgba(246,243,255,.62); letter-spacing: .08em; text-transform: uppercase; }
+    .pill span{ display:block; margin-top: 6px; font-size: 14px; }
+
+    footer{ padding: 30px 0 44px; color: rgba(246,243,255,.55); font-size: 12px; }
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(12px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index:100;
+    }
+
+    .lightbox.open{ display:flex; }
+
+    .lbCard{
+      width: min(980px, 100%);
+      border-radius: 28px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,10,28,.65);
+      box-shadow: 0 40px 120px rgba(0,0,0,.55);
+      overflow:hidden;
+    }
+
+    .lbTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+
+    .lbTop strong{ font-size: 13px; }
+
+    .x{
+      width:42px;height:42px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(246,243,255,.92);
+      cursor:pointer;
+      font-size: 18px;
+    }
+
+    .lbImg{ width:100%; height: min(70vh, 640px); background: rgba(0,0,0,.22); }
+    .lbImg img{ width:100%; height:100%; object-fit: contain; display:block; }
+
+    /* Login overlay */
+    body.lock{ overflow:hidden; }
+
+    .login{
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(1200px 800px at 20% 20%, rgba(255, 170, 220, .28), transparent 60%),
+        radial-gradient(1000px 700px at 80% 30%, rgba(160, 210, 255, .25), transparent 55%),
+        radial-gradient(900px 700px at 40% 90%, rgba(190, 160, 255, .20), transparent 55%),
+        rgba(7, 7, 12, .82);
+      backdrop-filter: blur(18px);
+    }
+    .login.hidden{ display:none; }
+
+    .login__card{
+      width: min(520px, 100%);
+      border-radius: 28px;
+      padding: 26px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 20px 70px rgba(0,0,0,.55);
+    }
+
+    .login__badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.85);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .login__title{ margin: 14px 0 6px; font-size: 34px; line-height: 1.05; letter-spacing: -0.03em; }
+    .login__sub{ margin: 0 0 18px; color: rgba(255,255,255,.75); }
+
+    .login__label{
+      display:block;
+      margin: 12px 0 6px;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+    }
+
+    .login__input{
+      width:100%;
+      border-radius: 16px;
+      padding: 14px 14px;
+      outline:none;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.92);
+    }
+    .login__input:focus{
+      border-color: rgba(255, 170, 220, .55);
+      box-shadow: 0 0 0 4px rgba(255, 170, 220, .12);
+    }
+
+    .login__btn{
+      width:100%;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: none;
+      cursor:pointer;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: rgba(10,10,16,.95);
+      background: linear-gradient(90deg, rgba(255,170,220,1), rgba(180,220,255,1));
+    }
+    .login__btn:hover{ filter: brightness(1.05); }
+
+    .login__err{ margin: 12px 0 0; color: rgba(255,120,150,.95); display:none; }
+    .login__err.show{ display:block; }
+
+    .login__hint{
+      margin-top: 14px;
+      display:flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255,255,255,.55);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .cta{ min-width: auto; }
+      .brand{ min-width: auto; }
+      .shot{ grid-column: span 6; }
+    }
+
+    @media (max-width: 640px){
+      nav{ display:none; }
+      .stats{ grid-template-columns: 1fr; }
+      .two{ grid-template-columns: 1fr; }
+      .shot{ grid-column: span 12; }
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation:none !important; transition:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- LOGIN OVERLAY (ONE ONLY) -->
+  <div id="login" class="login">
+    <div class="login__card">
+      <div class="login__badge">Private Portfolio</div>
+      <h1 class="login__title">Helloooo</h1>
+      <p class="login__sub">Please sign in baby.</p>
+
+      <label class="login__label">Name</label>
+      <input id="loginName" class="login__input" type="text" placeholder="Type your first name baby.." autocomplete="off" />
+
+      <label class="login__label">Password</label>
+      <input id="loginPass" class="login__input" type="password" placeholder="Then your second name po.." />
+
+      <button id="loginBtn" class="login__btn">Login</button>
+      <p id="loginErr" class="login__err">Invalid name or password.</p>
+
+      <div class="login__hint">
+        <span>missu</span>
+        <span>loveu</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <header>
+    <div class="wrap navRow">
+      <a class="brand" href="#top">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Princess Bobadilla</h1>
+          <p>Aspiring Model • Caloocan • Softgirl Visuals</p>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#gallery">Setcards</a>
+        <a href="#about">Bio</a>
+        <a href="#details">Profile</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn" href="#gallery">Gallery</a>
+        <a class="btn primary" href="#gallery">View Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="heroGrid">
+        <div class="panel">
+          <div class="heroText">
+            <div class="tag"><span class="dot"></span> Open for Collaborations • South Caloocan </div>
+            <h2>Dreamy aesthetics,
+              <span style="background: linear-gradient(135deg, rgba(255,123,213,1), rgba(118,215,255,1)); -webkit-background-clip:text; background-clip:text; color:transparent;">limitless</span>
+              potential.</h2>
+            <p>
+              I'm Princess Mae Bobadilla, but you can call me a 16-year-old aspiring model dedicated to capturing the perfect blend of innocence and high-fashion futurism.
+            </p>
+
+            <div class="heroActions">
+              <a class="btn primary" href="#gallery">Explore My Looks</a>
+              <a class="btn" href="#about">Learn More</a>
+            </div>
+
+            <div class="stats" aria-label="Quick stats">
+              <div class="stat"><b>16</b><span>Years old</span></div>
+              <div class="stat"><b>Metro</b><span>Manila</span></div>
+              <div class="stat"><b>100%</b><span>Energy</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="heroMedia">
+            <div class="heroImg">
+              <!-- Change this to your best photo -->
+              <img src="image1.jpg" alt="Featured modeling photo" onerror="this.style.display='none'" />
+
+              <div class="heroBadge">
+                <div class="chip" aria-hidden="true"></div>
+                <div>
+                  <strong>LOOK AT MY FACE CARD</strong>
+                  <small>Editorial • Fresh • Softgirl</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="heroMeta">
+              <span>Portfolio Concept: Softgirl Futurism</span>
+              <span>Status: Available for XDeal<span id="today"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h3>About Me</h3>
+            <p>The girl behind the camera lens.</p>
+          </div>
+          <div class="tag" title="Aesthetic"><span class="dot"></span> </div>
+        </div>
+
+        <div class="gallery" aria-label="Gallery">
+
+          <div class="shot" data-title="Look 01" data-sub="Editorial">
+            <img src="image1.jpg" alt="Look 01" onerror="this.style.display='none'" />
+            <div class="cap"><strong>Image 1</strong><span></span></div>
+          </div>
+
+          <div class="shot" data-title="Look 02" data-sub="Street">
+            <img src="image2.jpg" alt="Look 02" onerror="this.style.display='none'" />
+            <div class="cap"><strong>Image 2</strong><span></span></div>
+          </div>
+
+          <div class="shot" data-title="Look 03" data-sub="Creative">
+            <img src="image3.jpg" alt="Look 03" onerror="this.style.display='none'" />
+            <div class="cap"><strong>Image 3</strong><span></span></div>
+          </div>
+
+          <div class="shot" data-title="Look 04" data-sub="Beauty">
+            <img src="image4.jpg" alt="Look 04" onerror="this.style.display='none'" />
+            <div class="cap"><strong>Image 4</strong><span></span></div>
+          </div>
+
+          <div class="shot" data-title="Look 05" data-sub="Studio">
+            <img src="image5.jpg" alt="Look 05" onerror="this.style.display='none'" />
+            <div class="cap"><strong>Image 5</strong><span></span></div>
+          </div>
+
+          <div class="shot" data-title="Look 06" data-sub="Night">
+            <img src="image6.jpg" alt="Look 06" onerror="this.style.display='none'" />
+            <div class="cap"><strong>Image 6</strong><span></span></div>
+          </div>
+
+          <!-- Copy-paste more blocks for more images:
+
+          <div class="shot" data-title="Look 07" data-sub="Concept">
+            <img src="image7.jpg" alt="Look 07" onerror="this.style.display='none'" />
+            <div class="cap"><strong>Look 07</strong><span>Concept</span></div>
+          </div>
+
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h3>About me</h3>
+            <p>The girl behind the camera lens.</p>
+          </div>
+          <div class="tag"><span class="dot"></span></div>
+        </div>
+
+        <div class="two">
+          <div class="card">
+            <h4>Hi, I’m Princess </h4>
+            <p>
+            I am a young dreamer from South Caloocan City stepping into the world of modeling. 
+            My goal is to build a professional portfolio while gaining the confidence and skills needed 
+            to thrive in this industry. Every shoot is a memory, and every frame is a lesson.
+            </p>
+          </div>
+
+          <div class="card">
+            <h4>The Vision</h4>
+            <p>
+            I love experimenting with different styles from soft, dreamy visuals to modern brand looks. 
+            I'm currently focused on developing my setcards and collaborating with creative minds 
+            who can help me refine my editorial poses and professional presence.
+            </p>
+            <div class="infoGrid">
+              <div class="pill"><b>Style</b><span>Pastel & Gloss</span></div>
+              <div class="pill"><b>Strength</b><span>Setcard Building</span></div>
+              <div class="pill"><b>Best for</b><span>Creative Arts</span></div>
+              <div class="pill"><b>Location</b><span>Caloocan</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="details">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h3>Model Details</h3>
+            <p>Optional section to make it feel like a real portfolio site. Replace the values.</p>
+          </div>
+          <div class="tag"><span class="dot"></span> </div>
+        </div>
+
+        <div class="two">
+          <div class="card">
+            <h4>Measurements</h4>
+            <div class="infoGrid">
+              <div class="pill"><b>5'2</b><span>— cm</span></div>
+              <div class="pill"><b>48</b><span>— kg</span></div>
+              <div class="pill"><b>Hair</b><span>Black / Brown</span></div>
+              <div class="pill"><b>Eyes</b><span>Black</span></div>
+            </div>
+            <p style="margin-top:12px; color: rgba(246,243,255,.62); font-size:12px;">
+
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <span><span id="year"></span></span>
+          <span></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lbCard">
+      <div class="lbTop">
+        <div>
+          <strong id="lbTitle">Preview</strong>
+          <div style="color: rgba(246,243,255,.68); font-size:12px; margin-top:2px;" id="lbSub"></div>
+        </div>
+        <button class="x" id="lbClose" aria-label="Close">✕</button>
+      </div>
+      <div class="lbImg"><img id="lbImg" alt="Selected" /></div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT (separate module section) -->
+  <script>
+    // ====== SETTINGS (EDIT THESE) ======
+    const LOGIN_NAME = "princess";   // change this
+    const LOGIN_PASS = "mae"; // change this
+
+    // ====== DATE ======
+    const d = new Date();
+    document.getElementById('year').textContent = d.getFullYear();
+    document.getElementById('today').textContent = d.toLocaleDateString(undefined, {
+      year: 'numeric',
+      month: 'short',
+      day: '2-digit'
+    });
+
+    // ====== LOGIN (HARD-CODED) ======
+    const loginEl = document.getElementById("login");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginName = document.getElementById("loginName");
+    const loginPass = document.getElementById("loginPass");
+    const loginErr = document.getElementById("loginErr");
+
+    function setLocked(locked){
+      document.body.classList.toggle("lock", locked);
+    }
+
+    function showLogin(){
+      loginEl.classList.remove("hidden");
+      setLocked(true);
+    }
+
+    function hideLogin(){
+      loginEl.classList.add("hidden");
+      setLocked(false);
+    }
+
+    function tryLogin(){
+      const n = (loginName.value || "").trim().toLowerCase();
+      const p = (loginPass.value || "").trim();
+
+      if(n === LOGIN_NAME && p === LOGIN_PASS){
+        loginErr.classList.remove("show");
+        hideLogin();
+        sessionStorage.setItem("portfolioLoggedIn", "1");
+      }else{
+        loginErr.classList.add("show");
+      }
+    }
+
+    // Start locked
+    if(sessionStorage.getItem("portfolioLoggedIn") === "1"){
+      hideLogin();
+    }else{
+      showLogin();
+    }
+
+    loginBtn.addEventListener("click", tryLogin);
+    loginPass.addEventListener("keydown", (e)=>{ if(e.key === "Enter") tryLogin(); });
+    loginName.addEventListener("keydown", (e)=>{ if(e.key === "Enter") tryLogin(); });
+
+    // ====== LIGHTBOX ======
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbSub = document.getElementById('lbSub');
+    const closeBtn = document.getElementById('lbClose');
+
+    function openLightbox(card){
+      const img = card.querySelector('img');
+      if(!img || !img.src) return;
+
+      lbImg.src = img.src;
+      lbTitle.textContent = card.dataset.title || 'Preview';
+      lbSub.textContent = card.dataset.sub || '';
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox(){
+      lightbox.classList.remove('open');
+    }
+
+    document.querySelectorAll('.shot').forEach(card => {
+      card.addEventListener('click', () => {
+        // Block gallery if not logged in
+        if(sessionStorage.getItem("portfolioLoggedIn") !== "1"){
+          showLogin();
+          return;
+        }
+        openLightbox(card);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
